@@ -9,9 +9,9 @@ Layanan API untuk mengklasifikasikan gambar memakai model **pretrained MobileNet
 > | Nama | NIM |
 > |---|---|
 > | Laura Naily Tsabita | 26051905009 |
+> | Teguh Arifianto | 26051905011 |
 > | Hefri Maulana Rizka | 26051905015 |
 > | Meakhel Gunawan | 26051905019 |
-> | Teguh Arifianto | 26051905011 |
 
 ---
 
@@ -128,6 +128,18 @@ pytest -v
 | `tests/test_api.py` | Tes `/health`, `/predict` sukses, file bukan gambar, file kosong, tanpa file, file terlalu besar | Model di-*mock*, cepat, tanpa unduhan |
 | `tests/test_model.py` | Tes model asli: dimuat sekali, mengembalikan label dan confidence 0-1 | Pertama kali mengunduh bobot ~10 MB |
 
+### Benchmark model (opsional, bukti untuk ADR-001)
+
+`scripts/benchmark.py` mengukur waktu inferensi per gambar dan ukuran bobot dari 4 model: MobileNetV3-Small, MobileNetV3-Large, EfficientNet-B0, dan ResNet50. Secara bawaan memakai bobot acak karena kecepatan dan ukuran hanya bergantung pada arsitektur, sehingga **tidak ada unduhan sama sekali**.
+
+Cara termudah: jalankan di dalam image Docker yang sudah jadi (PowerShell, dari folder utama proyek):
+
+```powershell
+Get-Content scripts\benchmark.py | docker run --rm -i image-classifier python -
+```
+
+Atau langsung di laptop (setelah `pip install torch torchvision`): `python scripts/benchmark.py`.
+
 ---
 
 ## 5. Peta kode: bagian mana melakukan apa?
@@ -174,7 +186,7 @@ Klien (curl / Swagger)
 │   ├── 001-pemilihan-model.docx
 │   └── 002-pemilihan-packaging-docker.docx
 ├── scripts/
-│   └── benchmark.py       # ukur kecepatan MobileNet vs ResNet50 (bukti untuk ADR)
+│   └── benchmark.py       # ukur kecepatan dan ukuran 4 model kandidat (bukti untuk ADR-001)
 ├── Dockerfile
 ├── .dockerignore
 ├── requirements.txt       # dependensi layanan (tanpa torch, lihat Dockerfile)
