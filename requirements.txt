@@ -1,0 +1,8 @@
+# Dependensi layanan API.
+# CATATAN: torch & torchvision SENGAJA tidak ada di sini karena di Docker
+# dipasang terpisah dalam versi CPU-only (lihat Dockerfile & docs/adr/002).
+# Untuk menjalankan lokal tanpa Docker, lihat README bagian "Tanpa Docker".
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pillow>=10.0
